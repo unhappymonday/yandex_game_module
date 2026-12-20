@@ -1,0 +1,13 @@
+@import url('./fonts.css');
+@import url('./reset.css');
+
+:root {
+  --background-color: #151a26;
+  --surface-color: #1d2333;
+  --surface-secondary-color: #252c3f;
+  --border-color: #2f374d;
+  --text-color: #e6e9f2;
+  --text-muted-color: #8b93a7;
+  --primary-color: #4c8dff;
+  --danger-color: #f87171;
+}
