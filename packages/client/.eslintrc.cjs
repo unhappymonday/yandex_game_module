@@ -39,7 +39,7 @@ module.exports = {
             patterns: [
               '@/pages/*/*',
               '@/widgets/*/*',
-              '@/features/*/*',
+              '@/features/*/*/**',
               '@/entities/*/*',
             ],
           },
