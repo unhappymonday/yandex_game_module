@@ -6,7 +6,7 @@ import { RegisterForm } from '@/features/auth/register'
 
 import { initSignUpPage } from '../../model/init'
 
-export function SignUpPage() {
+export const SignUpPage = () => {
   usePage({ initPage: initSignUpPage })
 
   return (

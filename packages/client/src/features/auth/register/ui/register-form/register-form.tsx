@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom'
 
 import { signUp } from '../../api/sign-up'
 import type { SignUpFormData } from '../../model/schema'
+import { validateForm } from '../../model/validation'
 
-export function RegisterForm() {
+export const RegisterForm = () => {
   const navigate = useNavigate()
   const [formData, setFormData] = useState<SignUpFormData>({
     first_name: '',
@@ -14,7 +15,15 @@ export function RegisterForm() {
     login: '',
     password: '',
   })
-  const [error, setError] = useState<string | null>(null)
+  const [errors, setErrors] = useState<Record<keyof SignUpFormData, string>>({
+    first_name: '',
+    second_name: '',
+    email: '',
+    phone: '',
+    login: '',
+    password: '',
+  })
+  const [apiError, setApiError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -24,16 +33,36 @@ export function RegisterForm() {
     }))
   }
 
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    const fieldErrors = validateForm({
+      ...formData,
+      [name]: value,
+    })
+    setErrors(prev => ({
+      ...prev,
+      [name]: fieldErrors[name as keyof SignUpFormData] ?? '',
+    }))
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(null)
+    setApiError(null)
+
+    const validationErrors = validateForm(formData)
+    setErrors(validationErrors as Record<keyof SignUpFormData, string>)
+
+    if (Object.values(validationErrors).some(Boolean)) {
+      return
+    }
+
     setIsLoading(true)
 
     try {
       await signUp(formData)
       navigate('/')
     } catch (err) {
-      setError(
+      setApiError(
         err instanceof Error ? err.message : 'Не удалось зарегистрироваться'
       )
     } finally {
@@ -52,7 +81,9 @@ export function RegisterForm() {
         minLength={2}
         value={formData.first_name}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.first_name && <p style={{ color: 'red' }}>{errors.first_name}</p>}
 
       <label htmlFor="second_name">Фамилия</label>
       <input
@@ -63,7 +94,11 @@ export function RegisterForm() {
         minLength={2}
         value={formData.second_name}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.second_name && (
+        <p style={{ color: 'red' }}>{errors.second_name}</p>
+      )}
 
       <label htmlFor="email">Email</label>
       <input
@@ -73,7 +108,9 @@ export function RegisterForm() {
         required
         value={formData.email}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.email && <p style={{ color: 'red' }}>{errors.email}</p>}
 
       <label htmlFor="phone">Телефон</label>
       <input
@@ -84,7 +121,9 @@ export function RegisterForm() {
         pattern={'(\\+7|8)\\d{10}'}
         value={formData.phone}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.phone && <p style={{ color: 'red' }}>{errors.phone}</p>}
 
       <label htmlFor="login">Логин</label>
       <input
@@ -96,7 +135,9 @@ export function RegisterForm() {
         pattern="[a-zA-Z0-9]+"
         value={formData.login}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.login && <p style={{ color: 'red' }}>{errors.login}</p>}
 
       <label htmlFor="password">Пароль</label>
       <input
@@ -107,13 +148,15 @@ export function RegisterForm() {
         minLength={6}
         value={formData.password}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
+      {errors.password && <p style={{ color: 'red' }}>{errors.password}</p>}
 
       <button type="submit" disabled={isLoading}>
         {isLoading ? 'Регистрация...' : 'Зарегистрироваться'}
       </button>
 
-      {error && <p role="alert">{error}</p>}
+      {apiError && <p role="alert">{apiError}</p>}
     </form>
   )
 }

@@ -10,3 +10,5 @@ export type SignUpFormData = {
 export type SignUpResponse = { id: number }
 
 export type ApiErrorResponse = { reason: string }
+
+export type SignUpErrors = Partial<Record<keyof SignUpFormData, string>>

@@ -5,7 +5,7 @@ import type {
   SignUpResponse,
 } from '../model/schema'
 
-export async function signUp(data: SignUpFormData): Promise<SignUpResponse> {
+export const signUp = async (data: SignUpFormData): Promise<SignUpResponse> => {
   const res = await fetch(`${PRACTICUM_API_URL}/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

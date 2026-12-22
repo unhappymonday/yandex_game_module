@@ -1,3 +1,1 @@
-export function initSignUpPage() {
-  return Promise.resolve()
-}
+export const initSignUpPage = () => Promise.resolve()
