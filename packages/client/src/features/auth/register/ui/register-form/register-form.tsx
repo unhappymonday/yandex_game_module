@@ -71,14 +71,12 @@ export const RegisterForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <label htmlFor="first_name">Имя</label>
       <input
         id="first_name"
         name="first_name"
         type="text"
-        required
-        minLength={2}
         value={formData.first_name}
         onChange={handleChange}
         onBlur={handleBlur}
@@ -90,8 +88,6 @@ export const RegisterForm = () => {
         id="second_name"
         name="second_name"
         type="text"
-        required
-        minLength={2}
         value={formData.second_name}
         onChange={handleChange}
         onBlur={handleBlur}
@@ -105,7 +101,6 @@ export const RegisterForm = () => {
         id="email"
         name="email"
         type="email"
-        required
         value={formData.email}
         onChange={handleChange}
         onBlur={handleBlur}
@@ -117,8 +112,6 @@ export const RegisterForm = () => {
         id="phone"
         name="phone"
         type="tel"
-        required
-        pattern={'(\\+7|8)\\d{10}'}
         value={formData.phone}
         onChange={handleChange}
         onBlur={handleBlur}
@@ -130,9 +123,6 @@ export const RegisterForm = () => {
         id="login"
         name="login"
         type="text"
-        required
-        minLength={3}
-        pattern="[a-zA-Z0-9]+"
         value={formData.login}
         onChange={handleChange}
         onBlur={handleBlur}
@@ -144,8 +134,6 @@ export const RegisterForm = () => {
         id="password"
         name="password"
         type="password"
-        required
-        minLength={6}
         value={formData.password}
         onChange={handleChange}
         onBlur={handleBlur}

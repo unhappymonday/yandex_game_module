@@ -25,4 +25,9 @@ export const routes = [
     Component: SignUpPage,
     fetchData: initSignUpPage,
   },
+  {
+    path: '*',
+    Component: NotFoundPage,
+    fetchData: initNotFoundPage,
+  },
 ]
