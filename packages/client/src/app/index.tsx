@@ -6,6 +6,8 @@ import { HelmetProvider } from 'react-helmet-async'
 import { store } from './redux/store'
 import { routes } from './router/routes'
 
+import './css/base.css'
+
 const router = createBrowserRouter(routes)
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
